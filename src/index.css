@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 120 40% 12%;
+    --foreground: 60 30% 96%;
+    --card: 120 30% 16%;
+    --card-foreground: 60 30% 96%;
+    --popover: 120 30% 16%;
+    --popover-foreground: 60 30% 96%;
+    --primary: 142 71% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 92% 50%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 120 20% 22%;
+    --muted-foreground: 120 10% 65%;
+    --accent: 200 80% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 120 20% 25%;
+    --input: 120 20% 22%;
+    --ring: 142 71% 45%;
+    --radius: 0.75rem;
+
+    /* Game-specific tokens */
+    --grass-light: #4ade80;
+    --grass-mid: #22c55e;
+    --grass-dark: #16a34a;
+    --fairway: #86efac;
+    --sky-top: #0ea5e9;
+    --sky-bottom: #7dd3fc;
+    --sand: #fde68a;
+    --dirt: #a16207;
+    --hut-brown: #92400e;
+    --flag-red: #ef4444;
+    --money-gold: #f59e0b;
+    --ui-panel: rgba(10, 30, 10, 0.85);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+}
+
+/* Game Canvas Styles */
+.game-canvas {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.grass-tile {
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(74,222,128,0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(34,197,94,0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #16a34a 0%, #22c55e 40%, #4ade80 60%, #22c55e 100%);
+}
+
+.fairway-tile {
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      rgba(134,239,172,0.6) 0px,
+      rgba(134,239,172,0.6) 40px,
+      rgba(74,222,128,0.6) 40px,
+      rgba(74,222,128,0.6) 80px
+    ),
+    linear-gradient(180deg, #4ade80 0%, #86efac 100%);
+}
+
+.sky-bg {
+  background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 40%, #7dd3fc 100%);
+}
+
+/* Isometric-style depth shadows */
+.iso-shadow {
+  filter: drop-shadow(4px 8px 6px rgba(0,0,0,0.4));
+}
+
+.building-shadow {
+  box-shadow: 
+    6px 6px 0 rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* Floating animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  70% { transform: scale(1.15) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes coin-pop {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+}
+
+@keyframes ball-arc {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-40px) scale(0.8); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes golfer-swing {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(-20deg); }
+  60% { transform: rotate(30deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(74,222,128,0.5); }
+  50% { box-shadow: 0 0 20px rgba(74,222,128,0.9), 0 0 40px rgba(74,222,128,0.4); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes cart-move {
+  0% { left: 10%; }
+  50% { left: 85%; }
+  100% { left: 10%; }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-sway { animation: sway 2s ease-in-out infinite; }
+.animate-bounce-in { animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.animate-coin-pop { animation: coin-pop 1s ease-out forwards; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-golfer-swing { animation: golfer-swing 1.5s ease-in-out; }
+
+/* UI Panel styles */
+.game-panel {
+  background: linear-gradient(135deg, rgba(10,40,10,0.92) 0%, rgba(20,60,20,0.88) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(74,222,128,0.3);
+  box-shadow: 
+    0 4px 24px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(74,222,128,0.2);
+}
+
+.game-button {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: 0 4px 0 #14532d, 0 6px 12px rgba(0,0,0,0.3);
+  transition: all 0.1s ease;
+  font-family: 'Fredoka One', cursive;
+  letter-spacing: 0.5px;
+}
+
+.game-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #14532d, 0 3px 6px rgba(0,0,0,0.3);
+}
+
+.game-button-secondary {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: 0 4px 0 #92400e, 0 6px 12px rgba(0,0,0,0.3);
+  transition: all 0.1s ease;
+  font-family: 'Fredoka One', cursive;
+}
+
+.game-button-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #92400e;
+}
+
+/* HUD money display */
+.money-display {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+  border: 2px solid #34d399;
+  box-shadow: 0 0 12px rgba(52,211,153,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* Progress bars */
+.progress-bar {
+  background: linear-gradient(90deg, #22c55e, #86efac);
+  box-shadow: 0 0 8px rgba(34,197,94,0.6);
+}
+
+/* Tooltip */
+.game-tooltip {
+  background: linear-gradient(135deg, rgba(10,40,10,0.95) 0%, rgba(20,60,20,0.95) 100%);
+  border: 1px solid rgba(74,222,128,0.4);
+  font-family: 'Nunito', sans-serif;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: rgba(74,222,128,0.5); border-radius: 3px; }
+
+/* Notification badge */
+.notification-badge {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+/* Shimmer effect for buttons */
+.shimmer-btn {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
